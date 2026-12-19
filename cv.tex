@@ -1,257 +1,209 @@
-%-----------------------------------------------------------------------------------------------------------------------------------------------%
-%	The MIT License (MIT) — Template by Jitin Nair, modified for Nabaraj Subedi
-%-----------------------------------------------------------------------------------------------------------------------------------------------%
+\documentclass[10pt,letterpaper]{article}
 
-\documentclass[a4paper,10pt]{article}
-
-%----------------------------------------------------------------------------------------
-%	PACKAGES
-%----------------------------------------------------------------------------------------
-\usepackage{url}
-\usepackage{parskip}
-\RequirePackage{color}
-\RequirePackage{graphicx}
-\usepackage[usenames,dvipsnames]{xcolor}
-\usepackage[scale=0.88, top=1cm, bottom=1cm, left=1cm, right=1cm]{geometry}
-\usepackage{tabularx}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{charter}
+\usepackage[left=0.5in,right=0.5in,top=0.4in,bottom=0.4in]{geometry}
 \usepackage{enumitem}
-\newcolumntype{C}{>{\centering\arraybackslash}X}
-\usepackage{supertabular}
-\newlength{\fullcollw}
-\setlength{\fullcollw}{0.47\textwidth}
-\usepackage{setspace}
-\setstretch{0.9}
 \usepackage{titlesec}
-\usepackage{multicol}
-\usepackage{multirow}
-\titleformat{\section}{\large\scshape\raggedright}{}{0em}{}[\titlerule]
-\titlespacing{\section}{0pt}{6pt}{6pt}
-\usepackage[unicode, draft=false]{hyperref}
-\definecolor{linkcolour}{rgb}{0,0.2,0.6}
-\hypersetup{colorlinks,breaklinks,urlcolor=linkcolour,linkcolor=linkcolour}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+% Added for header
+\usepackage{tabularx}
+\usepackage{array}
 \usepackage{fontawesome5}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
 
-% GitHub code link: \gh{repo-name} renders a linked icon
-\newcommand{\gh}[1]{\,\href{https://github.com/Nabarajsub/#1}{\faGithub}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedbottom
 
-% job listing environments
-\newenvironment{jobshort}[2]
-    {
-    \begin{tabularx}{\linewidth}{@{}l X r@{}}
-    \textbf{#1} & \hfill & #2 \\[1.5pt]
-    \end{tabularx}
-    }
-    {}
+% --- Section headings ---
+\titleformat{\section}{\large\bfseries\scshape}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
 
-\newenvironment{joblong}[2]
-    {
-    \begin{tabularx}{\linewidth}{@{}l X r@{}}
-    \textbf{#1} & \hfill & #2 \\[1.5pt]
-    \end{tabularx}
-    \begin{minipage}[t]{\linewidth}
-    \begin{itemize}[nosep, noitemsep, leftmargin=0.8em, itemsep=0pt, topsep=0pt, parsep=0pt, label=--]
-    }
-    {
-    \end{itemize}
-    \end{minipage}
-    }
+% --- Helpers ---
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+\newcommand{\entry}[4]{%
+  \textbf{#1}\hfill #2\\
+  \textit{#3}\hfill\textit{#4}\par}
+\newcommand{\me}{\textbf{N. Subedi}}
 
-%----------------------------------------------------------------------------------------
-%	BEGIN DOCUMENT
-%----------------------------------------------------------------------------------------
+\newlist{bullets}{itemize}{1}
+\setlist[bullets]{
+  leftmargin=1.1em,
+  itemsep=1pt,
+  parsep=0pt,
+  topsep=2pt,
+  label=\textbullet
+}
+
+\newlist{pubs}{enumerate}{1}
+\setlist[pubs]{
+  leftmargin=1.5em,
+  itemsep=1.5pt,
+  parsep=0pt,
+  topsep=2pt,
+  label={[\arabic*]}
+}
+
+%==============================================================================
+% BEGIN DOCUMENT
+%==============================================================================
 \begin{document}
 \pagestyle{empty}
 
-%----------------------------------------------------------------------------------------
-%	HEADER
-%----------------------------------------------------------------------------------------
+%==============================================================================
+% HEADER
+%==============================================================================
 \begin{tabularx}{\linewidth}{@{} C @{}}
-\textbf{\large{Nabaraj Subedi}} \\[4pt]
-\href{https://github.com/Nabarajsub}{\raisebox{-0.05\height}\faGithub\ Nabarajsub} \ $|$ \
-\href{https://www.linkedin.com/in/nabaraj-subedi}{\raisebox{-0.05\height}\faLinkedin\ nabaraj-subedi} \ $|$ \
-\href{https://subedinab.github.io/}{\raisebox{-0.05\height}\faGlobe\ subedinab.github.io} \ $|$ \
-\href{mailto:nsubedi1@uwyo.edu}{\raisebox{-0.05\height}\faEnvelope\ nsubedi1@uwyo.edu} \ $|$ \
-\href{tel:+13073576341}{\raisebox{-0.05\height}\faMobile\ +1 (307) 357-6341}
+{\LARGE\bfseries Nabaraj Subedi} \\[4pt]
+
+\href{https://github.com/subedinab}
+{\raisebox{-0.05\height}\faGithub\ subedinab}
+\ $|$ \
+\href{https://www.linkedin.com/in/nabaraj-subedi}
+{\raisebox{-0.05\height}\faLinkedin\ nabaraj-subedi}
+\ $|$ \
+\href{https://subedinab.github.io/}
+{\raisebox{-0.05\height}\faGlobe\ subedinab.github.io}
+\ $|$ \
+\href{mailto:nsubedi1@uwyo.edu}
+{\raisebox{-0.05\height}\faEnvelope\ nsubedi1@uwyo.edu}
+\ $|$ \
+\href{tel:+13073576341}
+{\raisebox{-0.05\height}\faPhone\ +1 (307) 357-6341}
 \end{tabularx}
 
-%----------------------------------------------------------------------------------------
-%	RESEARCH INTERESTS
-%----------------------------------------------------------------------------------------
 \vspace{3pt}
-\noindent\textbf{Research Interests:}\ Multimodal Retrieval-Augmented Generation $\cdot$ Agentic AI $\cdot$ 3D World Models  $\cdot$ Vision-Language Models   $\cdot$ 3D Foundation Models
+
+\noindent
+\textbf{Research Interests:}\ 
+Multimodal RAG
+$\cdot$
+LLMs \& Agentic AI
+% $\cdot$
+% 3D World Models
+$\cdot$
+Vision--Language Models
+$\cdot$
+Multimodal Learning
+
 \vspace{1pt}
 
-%----------------------------------------------------------------------------------------
-% PUBLICATIONS
-%----------------------------------------------------------------------------------------
-\section{Publications}
-
-\textbf{ConstructGPT: BIM-Conditioned 3D Diffusion and World Models for Automated Construction Site Monitoring and Compliance Checking} \hfill 2026\\
-\textit{N. Subedi, Y. Majeed, A. Abdelaty, S. V. Sheshappanavar}\\
-CVPR 2026 Workshop: 2nd 3D-LLM/VLA Workshop, Accepted , Denver, CO
-
-\textbf{When More Documents Hurt RAG: Mitigating Vector Search Dilution with Domain-Scoped, Model-Agnostic Retrieval} \hfill 2026\\
-\textit{N. Subedi, A. Abdelaty, S. V. Sheshappanavar}
-Under Review, ACL ARR 2026 
-
-\textbf{Visual-First Multimodal RAG with Agentic Compliance and Visual Grounding: Automating QA and Compliance Checking for Civil Standard Plans } \hfill 2026\\
-\textit{N. Subedi, D.Suvo, A. Abdelaty, S. V. Sheshappanavar}
-(Manuscript under revision in  Automation in Construction) \\
-
-\textbf{CivilAny: Multimodal Model for Civil Infrastructure Inspection and Design } \hfill 2026\\
-\textit{N. Subedi, A. Abdelaty, S. V. Sheshappanavar}
-(Submitted to ACCV 2026 and under review)
-
-
-
-%----------------------------------------------------------------------------------------
-%	CONFERENCE PRESENTATIONS
-%----------------------------------------------------------------------------------------
-\section{Conference Presentations}
-\begin{tabularx}{\linewidth}{@{}X r@{}}
-\textbf{ConstructGPT} (Poster Presentation) $\cdot$ CVPR 2026 Workshop: 2nd 3D-LLM/VLA Workshop $\cdot$ Denver, CO & June 2026 \\[2pt]
-\textbf{Teaching Models to Work in 3D: Perceiving, Predicting, and Generating 3D Infrastructure Geometry} (Lightning Talk) $\cdot$ AI Summit $\cdot$ University of Wyoming & Sept 1, 2026 \\[2pt]
-\textbf{Image Captioning in Nepali Language} (Oral) $\cdot$ Gandaki University International Conference (GUIC-2024) & Jan 2024 \\
-\end{tabularx}
-
-%----------------------------------------------------------------------------------------
-%	EDUCATION
-%----------------------------------------------------------------------------------------
+%==============================================================================
 \section{Education}
+%==============================================================================
+\entry{University of Wyoming}{Laramie, WY}
+      {M.S. in Computer Science \;$\cdot$\; Graduate Research Assistant \;$\cdot$\; GPA 4.00/4.00}{Aug 2025 -- May 2027 (expected)}
+\begin{bullets}
+  \item Advisors: Dr.\ Shivanand V. Sheshappanavar (EECS) and Dr.\ Ahmed Abdelaty \hfill GRE: 322 (Q: 168, V: 154)
+  % \item Coursework: Large Language Models, Deep Learning, 3D Perception for Robots, Machine Learning \& Data Mining
+\end{bullets}
+\vspace{2pt}
+\entry{Tribhuvan University, Institute of Engineering}{Nepal}
+      {B.E. in Electronics, Communication \& Information Engineering }
+      {2019 -- Mar 2024}
 
-\begin{tabularx}{\linewidth}{@{}X r@{}}
-\textbf{University of Wyoming} $\cdot$ M.S.\ Computer Science & Expected May 2027 \\
-\end{tabularx}
-\begin{itemize}[itemsep=-5pt, leftmargin=0.8em]
-{\setstretch{0.2}
-    \item  Advisor: Dr.\ Shivanand Venkanna Sheshappanavar (Geometric Intelligence Lab, EECS) $\cdot$ Co-advisor: Dr.\ Ahmed Abdelaty (Civil \& Arch.\ Eng.)
-    \item Courses: Machine Learning \& Data Mining, Intro to Large Language Models, Intro to Deep Learning, 3D perception for Robots
-}
-\end{itemize}
+%==============================================================================
+\section{Publications}
+%==============================================================================
+\begin{pubs}
+  \item S. Regmi, \me, A. Pillai, Y.\,Y. Wu, Y. Chen, M.\,V. Heinz,
+        L. Marsch, N.\,C. Jacobson, A. Campbell.
+        \href{https://arxiv.org/abs/2610.14507}
+        {MontageFlow: Montage-Consistent High Fidelity Bipolar EEG Generation.}
+        \textit{ICLR 2027} (accepted).
+  \item \me, Y. Majeed, A. Abdelaty, S.\,V. Sheshappanavar.
+      \href{https://openreview.net/forum?id=t3Q5oP7iCL}
+      {ConstructGPT: BIM-Conditioned 3D Diffusion and World Models
+      for Automated Construction Site Monitoring and Compliance Checking.}
+      \textit{CVPR 2026 Workshop on 3D-LLM/VLA} (poster).
+  \item \me, S.\,D. Datta, A. Abdelaty, S.\,V. Sheshappanavar. \href{https://arxiv.org/abs/2608.26091}{PlanSightRAG: A Visual-First Multimodal RAG for Automating Question Answering and Compliance Checking for Civil Standard Plans.} \textit{Automation in Construction}, under 2nd revision.
+  \item \me, A. Abdelaty, S.\,V. Sheshappanavar. \href{https://arxiv.org/abs/2606.11350}{When More Documents Hurt RAG: Measuring and Reducing Vector Search Dilution with Domain-Scoped Retrieval.} Under review, \textit{ACL Rolling Review}, 2026.
+  \item \me, A. Abdelaty, S.\,V. Sheshappanavar.
+        CivilAny: Multimodal Model for Civil Infrastructure Inspection and Design.
+        Under review.
 
-\vspace{4pt}
-\begin{tabularx}{\linewidth}{@{}X r@{}}
-\textbf{Institute of Engineering, Tribhuwan University} $\cdot$ B.E.\ Electronics, Communication \& Information Engineering $\cdot$ Full Tuition Scholarship (merit-based) & March 2024 
-\end{tabularx}
+  % \item \me, \todo{co-authors}. \todo{exact title}.   % Nepali image-captioning paper (undergraduate thesis)
+  %       \textit{Journal of Soft Computing Paradigm}, 2024. Oral at GUIC 2024.
+\end{pubs}
 
-
-%----------------------------------------------------------------------------------------
-%	RESEARCH EXPERIENCE
-%----------------------------------------------------------------------------------------
+%==============================================================================
 \section{Research Experience}
+%==============================================================================
+\textbf{Graduate Research Assistant}, Geometric Intelligence Research Lab, University of Wyoming\hfill Aug 2025 -- Present\par
+\begin{bullets}
+  \item Developed \textbf{PlanSightRAG}, \textbf{MASDR-RAG}, \textbf{Civil-NEXT}, \textbf{3D CoT Dataset}, and \textbf{ConstructGPT}, spanning multimodal RAG, 3D vision-language models, world models, multimodal generation, and agentic AI for engineering applications.
+  % \item Designed \textbf{MASDR-RAG}, domain-scoped retrieval that removes vector-search dilution on an
+  %       88,907-chunk WYDOT corpus: Precision@10 0.77\,$\rightarrow$\,0.86 (+11.6\%) at 75\% lower latency.
+  % \item Built \textbf{Visual-First Multimodal RAG} and a 4,056-pair five-DOT engineering-plan benchmark; agentic
+  %       Planner--Auditor--Synthesizer pipeline reaches 88\% zero-shot cross-agency transfer and 100\% verdict accuracy on 600 CAD drawings.
+  % \item Trained \textbf{Civil-NEXT}, a six-modality any-to-any LLM (text/image/audio/video/3D/CAD, Qwen2.5-7B)
+  %       with a custom point-cloud output projector; DeepSpeed ZeRO-3 on 8$\times$H100 over a 737K-sample corpus.
+  % \item Generated 126K validated chain-of-thought traces over 10,172 point clouds (three 3D benchmarks) with locally served
+  %       Qwen2.5-VL-72B and a custom z-buffered renderer; fine-tuned PointLLM-7B and MiniGPT-3D, evaluated with an LLM judge.
+\end{bullets}
 
-\begin{jobshort}{Graduate Research Assistant }{Aug 2025 -- Present}
-\textit{ University of Wyoming $\cdot$ Advisor: Dr.\ Shivanand Venkanna Sheshappanavar}
-\begin{itemize}[itemsep=-5pt]
-{\setstretch{0.2}
-    \item Built \textbf{ConstructGPT}: BIM-conditioned 3D latent diffusion +
-  construction world model + multimodal RAG compliance agent on H100 GPUs;
-  0.806 VAE IoU on Rohbau3D, 0.534 leave-one-building-out world-model $F_1$,
-  and a 417-sample BIM-anomaly benchmark.
-    \item Developed \textbf{MASDR-RAG}: domain-scoped retrieval fixed vector search dilution in 88,907-chunk WYDOT corpus; Precision@10 raised 0.77$\to$0.86 (+11.6\%) with 75\% latency reduction.\gh{masdr-rag}
-    \item Built \textbf{Civil-NEXT}, a six-modality any-to-any LLM (text/image/audio/video/3D/CAD, Qwen2.5-7B) with a custom PointCloudOutputProjector; DeepSpeed ZeRO-3 training on 8$\times$H100 over a 737K-sample corpus.
-    \item Built \textbf{Visual-First Multimodal RAG} + a 4{,}056-pair five-DOT benchmark for engineering-plan
-  compliance; benchmarked retrievers from ColPali to 2026 ViDoRe SOTA, achieving \textbf{88\% zero-shot
-  cross-agency transfer} and \textbf{100\% verdict accuracy} on 600 CAD compliance drawings via an agentic
-  Planner--Auditor--Synthesizer pipeline.\gh{plansightrag}
-    \item Built \textbf{126{,}463 validated adaptive-step chain-of-thought traces} over \textbf{10{,}172 point clouds} across three 3D benchmarks (scanned grocery items, field crops, synthetic indoor scenes) using Qwen2.5-VL-72B served locally , atop a  custom \textbf{z-buffered point-cloud renderer} (disk splatting, eye-dome lighting, all-points chunked depth buffer); fine-tuned \textbf{PointLLM-7B} and \textbf{MiniGPT-3D} on the corpus and benchmarked the against baselines using a locally-hosted Qwen judge.
-}
-\end{itemize}
-\end{jobshort}
+\textbf{Summer Research Intern}, University of Wyoming\hfill Summer 2026\par \begin{bullets} \item Developed a modular GPU-accelerated computer vision pipeline for real-time traffic and parking analytics, integrating object detection, tracking, parking occupancy, and vehicle speed estimation. \end{bullets}
 
-%----------------------------------------------------------------------------------------
-%	INDUSTRY EXPERIENCE
-%----------------------------------------------------------------------------------------
-\section{Industry Experience}
+\textbf{Research Collaborator}, Dartmouth College \hfill Summer 2026\par
+\begin{bullets}
+  \item Contributed to \textbf{MontageFlow}, a flow-matching model for montage-consistent bipolar EEG generation, including EEG preprocessing, baseline and ablation experiments, conditioning studies, physiological analysis, and manuscript writing.
+\end{bullets}
 
-\begin{jobshort}{Junior Machine Learning Engineer}{April 2024 -- Aug 2024}
-\textit{PalmMind Technology, Nepal}
-\begin{itemize}[itemsep=-5pt]
-{\setstretch{0.2}
-    \item Built production RAG chatbots for EV dealers and insurance clients using OpenAI, LangChain, and LangGraph with orchestrator-worker workflows; reduced latency and improved multi-hop reasoning.
-    \item Implemented web scraping, OCR (Tesseract), and Redis-based caching for context-aware conversational AI at scale.
-}
-\end{itemize}
-\end{jobshort}
 
-\vspace{4pt}
-\begin{jobshort}{Teaching Assistant }{Sep 2024 -- July 2025}
-\textit{Pashchimanchal Campus, Tribhuwan University, Nepal}
-\begin{itemize}[itemsep=-5pt]
-{\setstretch{0.2}
-    \item Taught C Programming, OOP, Operating Systems, Data Mining undergraduate courses; designed lab activities, guided semester-end projects, and provided feedback to 100+ students.
-}
-\end{itemize}
-\end{jobshort}
 
-%----------------------------------------------------------------------------------------
-%	SELECTED PROJECTS
-%----------------------------------------------------------------------------------------
+%==============================================================================
 \section{Selected Projects}
+%==============================================================================
+\begin{bullets}
 
-\begin{jobshort}{Modular Real-Time Vision Pipeline for Traffic \& Parking Analytics}{Summer 2026}
-\textit{Summer Research Project, University of Wyoming}
-\begin{itemize}[itemsep=-5pt]
-{\setstretch{0.2}
-    \item Built a \texttt{pip}-installable vision framework with a six-stage detect$\rightarrow$track$\rightarrow$render pipeline and four pluggable interfaces (detector/tracker/application/output); parking-occupancy and speed estimation ship as swappable plug-ins.
-    \item Designed speed estimation as two orthogonal axes -- distance model (scale/homography) $\times$ temporal model (Kalman, windowed median, dual-line trap) -- giving \textbf{14 estimators from 9 classes}; median smoothing cut speed jitter \textbf{32\%}.
-    \item Instrumented per-stage latency on a SLURM GPU cluster (L40S): decoupling detection from tracking gave \textbf{2$\times$ throughput} (54$\rightarrow$104 FPS) and \textbf{4.7$\times$} GPU speedup over CPU.
-}
-\end{itemize}
-\end{jobshort}
+  \item \textbf{MRAG 4.0: Multi-Agent Cognitive Digital Twin} (2025--present) -- Integrated video, CAD, LiDAR, and operational data in a multi-agent pipeline for visual inspection, CAD reasoning, and compliance checking on WYDOT infrastructure.
 
-\begin{jobshort}{MRAG 4.0: Multi-Agent Cognitive Digital Twin for Construction Infrastructure}{2025 -- Present}
-\textit{Research Project, University of Wyoming}
-\begin{itemize}[itemsep=-5pt]
-{\setstretch{0.2}
-    \item Integrated site video, CAD drawings, LiDAR terrain data, and operational records into a unified multi-agent reasoning pipeline with specialized agents for visual inspection, CAD intent analysis, and code compliance verification and validated on WYDOT infrastructure data design compliance — capabilities unreachable with standard RAG or existing LLM systems.
-}
-\end{itemize}
-\end{jobshort}
+  \item \textbf{WYDOT Multimodal Knowledge-Graph Chatbot} (2025--present) -- Built multi-agent RAG over Neo4j (150K+ nodes, 330K+ relationships) indexing 1,656+ engineering documents and  deployed on Google Cloud.
 
-\vspace{4pt}
-\begin{jobshort}{WYDOT Multimodal Knowledge Graph Chatbot}{Aug 2025 -- Present}
-\textit{Research Project, University of Wyoming}
-\begin{itemize}[itemsep=-5pt]
-{\setstretch{0.2}
-    \item Architected production-grade Multi-Agent RAG system over Neo4j knowledge graph (150K+ nodes, 330K+ relationships) indexing 1,656+ WYDOT engineering documents with hybrid dense+sparse retrieval.
-    \item Deployed serverless backend on GCP Cloud Run + Cloud SQL; built automated feedback-loop ingestion pipeline for self-optimization in production.
-}
-\end{itemize}
-\end{jobshort}
+  \item \textbf{Nepali Image Captioning} (2023--2024) -- Developed Transformer + Inception V3 captioning on 20,350 image-text pairs.
 
-\vspace{4pt}
-\begin{jobshort}{Nepali Image Captioning \hfill \href{https://github.com/subedinab/major-project}{\faGithub}}{2023 -- 2024}
-\textit{Undergraduate Thesis, Institute of Engineering, Tribhuwan University}
-\begin{itemize}[itemsep=-5pt]
-{\setstretch{0.2}
-    \item Transformer + Inception V3 for paragraph-length Nepali caption generation on curated 20,350-pair dataset; BLEU-4: 0.59. Published in \textit{Journal of Soft Computing Paradigm} (2024).
-}
-\end{itemize}
-\end{jobshort}
+\end{bullets}
 
-%----------------------------------------------------------------------------------------
-%	TECHNICAL SKILLS
-%----------------------------------------------------------------------------------------
+
+
+
+%==============================================================================
+\section{Experience}
+%==============================================================================
+\begin{bullets}
+
+  \item \textbf{Junior Machine Learning Engineer}, PalmMind Technology, Nepal \hfill (Apr -- Aug 2024) \\
+        Built production RAG chatbots for EV and insurance clients using OpenAI, LangChain/LangGraph, OCR, and Redis caching; improved latency and multi-hop reasoning.
+
+  \item \textbf{Teaching Assistant}, Paschimanchal Campus, IOE, Tribhuvan University \hfill (Sep 2024 -- Jul 2025) \\
+        Taught C Programming, OOP, Operating Systems, and Data Mining; designed labs, guided semester projects, and supported 100+ students.
+
+\end{bullets}
+
+
+
+%==============================================================================
+\section{Honors \& Talks}
+%==============================================================================
+\begin{bullets}
+  \item \textbf{Graduate Scholar Award} (\$5,000), School of Computing, University of Wyoming, 2026 -- 2027
+  \item Lightning talk, UW AI Summit, Sept 2026: \textit{Teaching Models to Work in 3D: Perceiving, Predicting, and
+        Generating 3D Infrastructure Geometry}
+\end{bullets}
+\vspace{-8pt}
+%==============================================================================
 \section{Technical Skills}
-\begin{tabularx}{\linewidth}{@{}l X@{}}
-\textbf{Languages}       & Python, C/C++, SQL, CUDA  \\[2pt]
-\textbf{Deep Learning}   & PyTorch, HuggingFace Transformers, DeepSpeed ZeRO-3, PEFT/LoRA, DiT, Diffusion Models \\[2pt]
-\textbf{3D Vision}       & Open3D, PyTorch3D,  Point Clouds \\[2pt]
-\textbf{VLM / LLM}       & Qwen2.5-VL, InternVL, LLaVA, GPT-4V, Fine-tuning, RAG, ColPali, LangChain, LangGraph \\[2pt]
-\textbf{Infrastructure}  & NVIDIA H100/A100, GCP Cloud Run, ARCC HPC Cluster, Docker \\[2pt]
-\textbf{Databases}       & Neo4j (Knowledge Graphs), PostgreSQL, BigQuery \\
-\end{tabularx}
-
-%----------------------------------------------------------------------------------------
-%	AWARDS & HONORS
-%----------------------------------------------------------------------------------------
-\section{Awards \& Honors}
-\begin{tabularx}{\linewidth}{@{}l X r@{}}
-\textbf{Graduate Scholar Award (\$5,000)} & School of Computing, University of Wyoming & 2026 -- 2027 \\[2pt]
-\textbf{Graduate Research Assistantship (GRA)} & University of Wyoming & 2025 -- Present \\[2pt]
-\textbf{Full Tuition Scholarship} & Institute of Engineering, Tribhuwan University & 2019 -- 2024 \\[2pt]
-\textbf{High School Scholarship} & SOS Hermann Gmeiner Secondary School, Gandaki & 2017 -- 2019 \\
-\end{tabularx}
+%==============================================================================
+{\small
+\textbf{ML / LLM:} PyTorch, HF Transformers, DeepSpeed ZeRO-3, PEFT/LoRA, DiT, Qwen2.5-VL, InternVL, LLaVA, LangChain, LangGraph, ColPali\\
+\textbf{Vision \& languages:} LLaVA-NeXT, world models, point clouds; Python, C/C++, CUDA, SQL\\
+\textbf{Infrastructure:} NVIDIA H100/A100, SLURM/HPC (ARCC), Docker, GCP Cloud Run, Neo4j, PostgreSQL, BigQuery
+\par}
 
 \end{document}
