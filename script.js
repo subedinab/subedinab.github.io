@@ -28,3 +28,26 @@ if (navToggle && siteNav) {
 }
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
+
+// Copy button for BibTeX entries.
+if (navigator.clipboard) {
+  document.querySelectorAll('.bibtex pre').forEach((pre) => {
+    const body = document.createElement('div');
+    body.className = 'bibtex-body';
+    const copy = document.createElement('button');
+    copy.type = 'button';
+    copy.className = 'bibtex-copy';
+    copy.textContent = 'Copy';
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pre.textContent);
+        copy.textContent = 'Copied';
+      } catch {
+        copy.textContent = 'Copy failed';
+      }
+      setTimeout(() => { copy.textContent = 'Copy'; }, 1500);
+    });
+    pre.replaceWith(body);
+    body.append(pre, copy);
+  });
+}
